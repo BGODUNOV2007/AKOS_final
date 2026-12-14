@@ -1,0 +1,39 @@
+WATCHING M1
+SNAP seq=1 r=0 w=0 db=[2,3,5,8,13]
+PEER M1 idle ticket=0 index=0
+PROGRESS R1 done=0 quota=3
+PROGRESS R2 done=0 quota=3
+PROGRESS W1 done=0 quota=2
+SNAP_END
+EVENT 2 ONLINE M1 ticket=0 r=0 w=0 t_ms=14 connection=open
+EVENT 3 ONLINE R1 ticket=0 r=0 w=0 t_ms=50 connection=open
+EVENT 4 ONLINE R2 ticket=0 r=0 w=0 t_ms=50 connection=open
+EVENT 5 ONLINE W1 ticket=0 r=0 w=0 t_ms=51 connection=open
+EVENT 6 REQUEST R2 ticket=1 r=0 w=0 t_ms=135 index=3
+EVENT 7 READ_BEGIN R2 ticket=1 r=1 w=0 t_ms=135 index=3 old=8
+EVENT 8 REQUEST R1 ticket=2 r=1 w=0 t_ms=143 index=4
+EVENT 9 READ_BEGIN R1 ticket=2 r=2 w=0 t_ms=143 index=4 old=13
+EVENT 10 REQUEST W1 ticket=3 r=2 w=0 t_ms=156 index=0
+EVENT 11 READ_END R1 ticket=2 r=1 w=0 t_ms=398 op=1 index=4 value=13 fib=233
+EVENT 12 READ_END R2 ticket=1 r=0 w=0 t_ms=402 op=1 index=3 value=8 fib=21
+EVENT 13 WRITE_BEGIN W1 ticket=3 r=0 w=1 t_ms=402 index=0 old=2
+EVENT 14 REQUEST R2 ticket=4 r=0 w=1 t_ms=524 index=0
+EVENT 15 REQUEST R1 ticket=5 r=0 w=1 t_ms=543 index=3
+EVENT 16 WRITE_END W1 ticket=3 r=0 w=0 t_ms=592 op=1 index=0 old=2 new=18 db=[3,5,8,13,18]
+EVENT 17 READ_BEGIN R2 ticket=4 r=1 w=0 t_ms=592 index=0 old=3
+EVENT 18 READ_BEGIN R1 ticket=5 r=2 w=0 t_ms=592 index=3 old=13
+EVENT 19 REQUEST W1 ticket=6 r=2 w=0 t_ms=736 index=1
+EVENT 20 READ_END R2 ticket=4 r=1 w=0 t_ms=837 op=2 index=0 value=3 fib=2
+EVENT 21 READ_END R1 ticket=5 r=0 w=0 t_ms=857 op=2 index=3 value=13 fib=233
+EVENT 22 WRITE_BEGIN W1 ticket=6 r=0 w=1 t_ms=858 index=1 old=5
+EVENT 23 REQUEST R2 ticket=7 r=0 w=1 t_ms=919 index=2
+EVENT 24 REQUEST R1 ticket=8 r=0 w=1 t_ms=942 index=4
+EVENT 25 WRITE_END W1 ticket=6 r=0 w=0 t_ms=1072 op=2 index=1 old=5 new=8 db=[3,8,8,13,18]
+EVENT 26 READ_BEGIN R2 ticket=7 r=1 w=0 t_ms=1072 index=2 old=8
+EVENT 27 READ_BEGIN R1 ticket=8 r=2 w=0 t_ms=1072 index=4 old=18
+EVENT 28 OFFLINE W1 ticket=6 r=2 w=0 t_ms=1072 reason=closed
+EVENT 29 READ_END R1 ticket=8 r=1 w=0 t_ms=1321 op=3 index=4 value=18 fib=2584
+EVENT 30 OFFLINE R1 ticket=8 r=1 w=0 t_ms=1321 reason=closed
+EVENT 31 READ_END R2 ticket=7 r=0 w=0 t_ms=1333 op=3 index=2 value=8 fib=21
+EVENT 32 SUMMARY S0 ticket=0 r=0 w=0 t_ms=1333 reason=complete reads=6 writes=2 cancelled=0 peak_readers=2 db=[3,8,8,13,18]
+STOP complete

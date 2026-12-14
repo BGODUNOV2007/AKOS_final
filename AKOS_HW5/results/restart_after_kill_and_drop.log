@@ -1,0 +1,28 @@
+EVENT 1 INIT S0 ticket=0 r=0 w=0 t_ms=0 db=[2,3,5] policy=fair seed=42 readers=0 writers=1
+EVENT 2 ONLINE M1 ticket=0 r=0 w=0 t_ms=2 connection=open
+EVENT 3 ONLINE W1 ticket=0 r=0 w=0 t_ms=13 connection=open
+EVENT 4 REQUEST W1 ticket=1 r=0 w=0 t_ms=14 index=0
+EVENT 5 WRITE_BEGIN W1 ticket=1 r=0 w=1 t_ms=14 index=0 old=2
+EVENT 6 WRITE_END W1 ticket=1 r=0 w=0 t_ms=464 op=1 index=0 old=2 new=31 db=[3,5,31]
+EVENT 7 REQUEST W1 ticket=2 r=0 w=0 t_ms=464 index=1
+EVENT 8 WRITE_BEGIN W1 ticket=2 r=0 w=1 t_ms=464 index=1 old=5
+EVENT 9 CANCEL W1 ticket=2 r=0 w=0 t_ms=2978 began=1 reason=timeout
+EVENT 10 OFFLINE W1 ticket=2 r=0 w=0 t_ms=2978 reason=timeout
+EVENT 11 ONLINE C0 ticket=0 r=0 w=0 t_ms=2981 connection=open
+EVENT 12 OFFLINE C0 ticket=0 r=0 w=0 t_ms=2982 reason=closed
+EVENT 13 ONLINE C0 ticket=0 r=0 w=0 t_ms=3285 connection=open
+EVENT 14 OFFLINE C0 ticket=0 r=0 w=0 t_ms=3285 reason=closed
+EVENT 15 OFFLINE M1 ticket=0 r=0 w=0 t_ms=3285 reason=closed
+EVENT 16 ONLINE M2 ticket=0 r=0 w=0 t_ms=3589 connection=open
+EVENT 17 ONLINE W1 ticket=0 r=0 w=0 t_ms=3600 connection=open
+EVENT 18 REQUEST W1 ticket=3 r=0 w=0 t_ms=3600 index=1
+EVENT 19 WRITE_BEGIN W1 ticket=3 r=0 w=1 t_ms=3600 index=1 old=5
+EVENT 20 ONLINE C0 ticket=0 r=0 w=1 t_ms=3611 connection=open
+EVENT 21 CANCEL W1 ticket=3 r=0 w=0 t_ms=3612 began=1 reason=drop
+EVENT 22 OFFLINE C0 ticket=0 r=0 w=0 t_ms=3612 reason=closed
+EVENT 23 OFFLINE W1 ticket=3 r=0 w=0 t_ms=3612 reason=closed
+EVENT 24 ONLINE W1 ticket=0 r=0 w=0 t_ms=3915 connection=open
+EVENT 25 REQUEST W1 ticket=4 r=0 w=0 t_ms=3915 index=1
+EVENT 26 WRITE_BEGIN W1 ticket=4 r=0 w=1 t_ms=3915 index=1 old=5
+EVENT 27 WRITE_END W1 ticket=4 r=0 w=0 t_ms=4365 op=2 index=1 old=5 new=2 db=[2,3,31]
+EVENT 28 SUMMARY S0 ticket=0 r=0 w=0 t_ms=4365 reason=complete reads=0 writes=2 cancelled=2 peak_readers=0 db=[2,3,31]
