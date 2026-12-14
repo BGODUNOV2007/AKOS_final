@@ -1,0 +1,9 @@
+EVENT 1 INIT S0 ticket=0 r=0 w=0 t_ms=0 db=[2,3,5] policy=fair seed=42 readers=0 writers=1
+EVENT 2 ONLINE W1 ticket=0 r=0 w=0 t_ms=104 connection=open
+EVENT 3 REQUEST W1 ticket=1 r=0 w=0 t_ms=104 index=0
+EVENT 4 WRITE_BEGIN W1 ticket=1 r=0 w=1 t_ms=104 index=0 old=2
+EVENT 5 WRITE_END W1 ticket=1 r=0 w=0 t_ms=205 op=1 index=0 old=2 new=31 db=[3,5,31]
+EVENT 6 REQUEST W1 ticket=2 r=0 w=0 t_ms=307 index=1
+EVENT 7 WRITE_BEGIN W1 ticket=2 r=0 w=1 t_ms=307 index=1 old=5
+EVENT 8 WRITE_END W1 ticket=2 r=0 w=0 t_ms=307 op=2 index=1 old=5 new=2 db=[2,3,31]
+EVENT 9 SUMMARY S0 ticket=0 r=0 w=0 t_ms=307 reason=complete reads=0 writes=2 cancelled=0 peak_readers=0 db=[2,3,31]

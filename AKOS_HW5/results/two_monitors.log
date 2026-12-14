@@ -1,0 +1,30 @@
+EVENT 1 INIT S0 ticket=0 r=0 w=0 t_ms=0 db=[2,3,5] policy=fair seed=42 readers=2 writers=1
+EVENT 2 ONLINE M1 ticket=0 r=0 w=0 t_ms=2 connection=open
+EVENT 3 ONLINE M2 ticket=0 r=0 w=0 t_ms=3 connection=open
+EVENT 4 ONLINE R1 ticket=0 r=0 w=0 t_ms=15 connection=open
+EVENT 5 REQUEST R1 ticket=1 r=0 w=0 t_ms=15 index=2
+EVENT 6 READ_BEGIN R1 ticket=1 r=1 w=0 t_ms=15 index=2 old=5
+EVENT 7 ONLINE R2 ticket=0 r=1 w=0 t_ms=15 connection=open
+EVENT 8 REQUEST R2 ticket=2 r=1 w=0 t_ms=16 index=1
+EVENT 9 READ_BEGIN R2 ticket=2 r=2 w=0 t_ms=16 index=1 old=3
+EVENT 10 ONLINE W1 ticket=0 r=2 w=0 t_ms=16 connection=open
+EVENT 11 REQUEST W1 ticket=3 r=2 w=0 t_ms=16 index=0
+EVENT 12 READ_END R1 ticket=1 r=1 w=0 t_ms=46 op=1 index=2 value=5 fib=5
+EVENT 13 REQUEST R1 ticket=4 r=1 w=0 t_ms=46 index=0
+EVENT 14 READ_END R2 ticket=2 r=0 w=0 t_ms=46 op=1 index=1 value=3 fib=2
+EVENT 15 WRITE_BEGIN W1 ticket=3 r=0 w=1 t_ms=46 index=0 old=2
+EVENT 16 REQUEST R2 ticket=5 r=0 w=1 t_ms=46 index=1
+EVENT 17 WRITE_END W1 ticket=3 r=0 w=0 t_ms=56 op=1 index=0 old=2 new=31 db=[3,5,31]
+EVENT 18 READ_BEGIN R1 ticket=4 r=1 w=0 t_ms=56 index=0 old=3
+EVENT 19 READ_BEGIN R2 ticket=5 r=2 w=0 t_ms=56 index=1 old=5
+EVENT 20 REQUEST W1 ticket=6 r=2 w=0 t_ms=57 index=1
+EVENT 21 READ_END R1 ticket=4 r=1 w=0 t_ms=87 op=2 index=0 value=3 fib=2
+EVENT 22 READ_END R2 ticket=5 r=0 w=0 t_ms=87 op=2 index=1 value=5 fib=5
+EVENT 23 WRITE_BEGIN W1 ticket=6 r=0 w=1 t_ms=87 index=1 old=5
+EVENT 24 REQUEST R1 ticket=7 r=0 w=1 t_ms=87 index=1
+EVENT 25 OFFLINE R2 ticket=5 r=0 w=1 t_ms=87 reason=closed
+EVENT 26 WRITE_END W1 ticket=6 r=0 w=0 t_ms=98 op=2 index=1 old=5 new=2 db=[2,3,31]
+EVENT 27 READ_BEGIN R1 ticket=7 r=1 w=0 t_ms=98 index=1 old=3
+EVENT 28 OFFLINE W1 ticket=6 r=1 w=0 t_ms=98 reason=closed
+EVENT 29 READ_END R1 ticket=7 r=0 w=0 t_ms=128 op=3 index=1 value=3 fib=2
+EVENT 30 SUMMARY S0 ticket=0 r=0 w=0 t_ms=128 reason=complete reads=5 writes=2 cancelled=0 peak_readers=2 db=[2,3,31]
